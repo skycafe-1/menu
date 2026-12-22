@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sky Cafe | المنيو الرسمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1116;
+    --bg2:#101a22;
+    --card:#13212b;
+    --card2:#0f1a22;
+    --sky:#4db8ff;
+    --sky2:#8fd6ff;
+    --gold:#e6b450;
+    --gold2:#ffd98a;
+    --cream:#eef6fb;
+    --muted:#93a7b5;
+    --line:rgba(77,184,255,.18);
+    --glow:rgba(77,184,255,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',sans-serif;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(77,184,255,.16), transparent 42%),
+      radial-gradient(circle at 90% 5%, rgba(230,180,80,.10), transparent 40%),
+      radial-gradient(circle at 50% 110%, rgba(77,184,255,.08), transparent 45%),
+      var(--bg);
+    color:var(--cream);
+    min-height:100vh;
+    padding-bottom:110px;
+    overflow-x:hidden;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    background:rgba(11,17,22,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:1100px;margin:0 auto;
+    padding:12px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-cup{
+    width:40px;height:40px;flex:0 0 40px;
+    border-radius:12px;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,rgba(77,184,255,.25),rgba(230,180,80,.18));
+    border:1px solid var(--line);
+    font-size:1.25rem;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand-text b{
+    font-size:1.15rem;font-weight:900;
+    background:linear-gradient(90deg,var(--sky2),var(--sky));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    white-space:nowrap;
+  }
+  .brand-text span{font-size:.68rem;color:var(--muted);letter-spacing:2px}
+
+  .top-search{
+    flex:1;max-width:340px;position:relative;
+  }
+  .top-search input{
+    width:100%;padding:10px 40px 10px 14px;
+    border-radius:50px;
+    border:1px solid var(--line);
+    background:rgba(19,33,43,.85);
+    color:var(--cream);
+    font-family:inherit;font-size:.9rem;
+    outline:none;transition:.25s;
+  }
+  .top-search input::placeholder{color:#6d8291}
+  .top-search input:focus{border-color:var(--sky);box-shadow:0 0 0 3px var(--glow)}
+  .top-search .si{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    color:var(--sky);font-size:.95rem;pointer-events:none;
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    max-width:1100px;margin:0 auto;
+    padding:46px 18px 10px;
+    text-align:center;
+    position:relative;
+  }
+  .hero .halo{
+    position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(77,184,255,.14),transparent 65%);
+    filter:blur(8px);pointer-events:none;
+  }
+  .hero h1{
+    position:relative;
+    font-size:clamp(2.2rem,7vw,3.8rem);
+    font-weight:900;letter-spacing:.5px;line-height:1.2;
+    background:linear-gradient(180deg,#ffffff,var(--sky2) 55%,var(--sky));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero p{
+    position:relative;
+    color:var(--muted);margin-top:8px;font-size:1rem;letter-spacing:1px;
+  }
+  .hero .badges{
+    position:relative;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;
+  }
+  .hero .badge{
+    font-size:.78rem;font-weight:700;color:var(--sky2);
+    padding:5px 14px;border-radius:50px;
+    border:1px solid var(--line);
+    background:rgba(19,33,43,.7);
+  }
+
+  /* ===== Category pills ===== */
+  .cats-wrap{
+    position:sticky;top:65px;z-index:40;
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    background:rgba(11,17,22,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .cats{
+    max-width:1100px;margin:0 auto;
+    display:flex;gap:8px;overflow-x:auto;
+    padding:12px 18px;
+    scrollbar-width:none;
+  }
+  .cats::-webkit-scrollbar{display:none}
+  .cat-btn{
+    flex:0 0 auto;
+    padding:8px 18px;border-radius:50px;
+    border:1px solid var(--line);
+    background:rgba(19,33,43,.7);
+    color:var(--muted);
+    font-family:inherit;font-size:.86rem;font-weight:700;
+    cursor:pointer;transition:.22s;white-space:nowrap;
+  }
+  .cat-btn:hover{color:var(--cream);border-color:var(--sky)}
+  .cat-btn.active{
+    background:linear-gradient(135deg,var(--sky),#2f8fd6);
+    border-color:transparent;color:#06131c;
+    box-shadow:0 6px 20px rgba(77,184,255,.30);
+  }
+
+  /* ===== Sections ===== */
+  main{max-width:1100px;margin:0 auto;padding:26px 18px 0}
+  .section{margin-bottom:44px}
+  .section-head{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:16px;
+  }
+  .section-head .bar{
+    width:5px;height:28px;border-radius:4px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));
+    box-shadow:0 0 14px rgba(230,180,80,.45);
+  }
+  .section-head h2{
+    font-size:1.35rem;font-weight:900;
+    color:var(--cream);
+    letter-spacing:.3px;
+  }
+  .section-head .count{
+    margin-inline-start:auto;
+    font-size:.75rem;color:var(--muted);
+    border:1px solid var(--line);
+    padding:3px 10px;border-radius:50px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:14px;
+  }
+  .item{
+    position:relative;overflow:hidden;
+    background:linear-gradient(155deg,var(--card),var(--card2));
+    border:1px solid rgba(255,255,255,.05);
+    border-radius:16px;
+    padding:16px 18px;
+    display:flex;flex-direction:column;gap:6px;
+    transition:.28s cubic-bezier(.2,.7,.3,1);
+    animation:rise .45s ease both;
+  }
+  .item::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 100% 0%,rgba(77,184,255,.14),transparent 58%);
+    opacity:0;transition:.28s;
+  }
+  .item:hover{
+    transform:translateY(-4px);
+    border-color:rgba(77,184,255,.45);
+    box-shadow:0 16px 34px rgba(0,0,0,.5),0 0 0 1px rgba(77,184,255,.15);
+  }
+  .item:hover::after{opacity:1}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+  .item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .item-name{font-size:1.02rem;font-weight:800;color:var(--cream);line-height:1.45}
+  .item-price{
+    flex:0 0 auto;
+    font-weight:900;font-size:1.05rem;
+    color:var(--gold2);
+    white-space:nowrap;
+    display:flex;align-items:baseline;gap:4px;
+  }
+  .item-price small{font-size:.68rem;font-weight:700;color:var(--muted)}
+
+  .item-tag{
+    align-self:flex-start;margin-top:2px;
+    font-size:.68rem;font-weight:800;
+    padding:2px 10px;border-radius:50px;
+    color:var(--sky2);
+    background:rgba(77,184,255,.12);
+    border:1px solid var(--line);
+  }
+
+  /* ===== Empty state ===== */
+  .empty{
+    text-align:center;color:var(--muted);
+    padding:70px 20px;font-size:1rem;
+  }
+  .empty b{display:block;font-size:2rem;margin-bottom:8px}
+
+  /* ===== Footer ===== */
+  footer{
+    max-width:1100px;margin:40px auto 0;
+    padding:26px 18px;
+    border-top:1px solid var(--line);
+    text-align:center;
+  }
+  .foot-contact{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;
+    margin-bottom:16px;
+    font-size:.86rem;color:var(--muted);
+  }
+  .foot-contact span{display:inline-flex;align-items:center;gap:6px}
+  .foot-contact b{color:var(--sky2)}
+  .copyright{
+    font-size:.82rem;color:#7d93a3;letter-spacing:.5px;
+  }
+  .copyright b{
+    font-weight:900;
+    background:linear-gradient(90deg,var(--sky2),var(--gold2));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+
+  /* ===== Floating Instagram ===== */
+  .insta-float{
+    position:fixed;
+    bottom:22px;left:22px;
+    z-index:80;
+    width:58px;height:58px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7);
+    box-shadow:0 10px 28px rgba(238,42,123,.45),0 0 0 1px rgba(255,255,255,.12) inset;
+    transition:.28s cubic-bezier(.2,.7,.3,1);
+    text-decoration:none;
+  }
+  .insta-float:hover{
+    transform:translateY(-4px) scale(1.06);
+    box-shadow:0 16px 38px rgba(238,42,123,.60);
+  }
+  .insta-float:active{transform:scale(.95)}
+  .insta-float svg{width:28px;height:28px;fill:#fff}
+  .insta-float .pulse{
+    position:absolute;inset:-4px;border-radius:50%;
+    border:2px solid rgba(238,42,123,.5);
+    animation:pulse 2.2s ease-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulse{
+    0%{transform:scale(.9);opacity:.8}
+    100%{transform:scale(1.45);opacity:0}
+  }
+  .insta-float::after{
+    content:"تابعنا على إنستغرام";
+    position:absolute;
+    right:calc(100% + 12px);
+    top:50%;transform:translateY(-50%) translateX(8px);
+    background:rgba(11,17,22,.95);
+    border:1px solid var(--line);
+    color:var(--cream);
+    font-size:.76rem;font-weight:700;
+    padding:7px 13px;border-radius:10px;
+    white-space:nowrap;
+    opacity:0;pointer-events:none;
+    transition:.22s;
+  }
+  .insta-float:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+
+  @media(max-width:640px){
+    .top-search{max-width:180px}
+    .brand-text span{display:none}
+    .cats-wrap{top:61px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .item{padding:13px 14px}
+    .item-name{font-size:.92rem}
+    .item-price{font-size:.95rem}
+    .insta-float{width:52px;height:52px;left:16px;bottom:16px}
+    .insta-float svg{width:24px;height:24px}
+  }
+  @media(max-width:400px){
+    .grid{grid-template-columns:1fr}
+    .top-search input{padding:9px 36px 9px 10px;font-size:.82rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-cup">☕</div>
+      <div class="brand-text">
+        <b>Sky Cafe</b>
+        <span>MENU</span>
+      </div>
+    </div>
+    <div class="top-search">
+      <span class="si">🔍</span>
+      <input id="search" type="text" placeholder="ابحث عن صنف..." oninput="render()">
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="halo"></div>
+  <h1>Sky Cafe</h1>
+  <p>المنيو الرسمي — كل ما تحتاجه في مكان واحد</p>
+  <div class="badges">
+    <span class="badge">☕ مشروبات</span>
+    <span class="badge">🍔 مطعم</span>
+    <span class="badge">💨 أراكيل</span>
+    <span class="badge">🍰 حلويات</span>
+  </div>
+</section>
+
+<!-- Categories -->
+<div class="cats-wrap">
+  <div class="cats" id="cats"></div>
+</div>
+
+<!-- Menu -->
+<main id="menu"></main>
+
+<!-- Footer -->
+<footer>
+  <div class="foot-contact">
+    <span>📍 <b>حي العمال قرب مصرف الدم</b></span>
+    <span>📞 <b dir="ltr">07722748555</b></span>
+  </div>
+  <div class="copyright">جميع الحقوق محفوظة © <b>حيدر ريكان</b> — Sky Cafe</div>
+</footer>
+
+<!-- Floating Instagram -->
+<a class="insta-float" href="https://www.instagram.com/_sss7s?bqrl=aXpoMzM4bzVmNjZy" target="_blank" rel="noopener" aria-label="Instagram">
+  <span class="pulse"></span>
+  <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+</a>
+
+<script>
+const MENU = [
+  /* ===== المشروبات الساخنة ===== */
+  {cat:"المشروبات الساخنة", name:"شاي", price:500},
+  {cat:"المشروبات الساخنة", name:"نسكافيه", price:1000},
+  {cat:"المشروبات الساخنة", name:"كابتشينو", price:1000, tag:"مميز"},
+  {cat:"المشروبات الساخنة", name:"شاي كرك", price:1000},
+  {cat:"المشروبات الساخنة", name:"هوت شوكليت", price:1000},
+
+  /* ===== القهوة ===== */
+  {cat:"القهوة", name:"قهوة حلوة", price:1000},
+  {cat:"القهوة", name:"قهوة وسط", price:1000},
+  {cat:"القهوة", name:"قهوة عربية", price:1000},
+
+  /* ===== المشروبات الغازية ===== */
+  {cat:"المشروبات الغازية", name:"بيبسي", price:750},
+  {cat:"المشروبات الغازية", name:"سفن", price:750},
+  {cat:"المشروبات الغازية", name:"فانتا", price:750},
+  {cat:"المشروبات الغازية", name:"ديو", price:750},
+  {cat:"المشروبات الغازية", name:"شاني", price:750},
+  {cat:"المشروبات الغازية", name:"تايكر", price:1500},
+  {cat:"المشروبات الغازية", name:"ريد بول", price:3000},
+  {cat:"المشروبات الغازية", name:"باربيكان", price:1500},
+  {cat:"المشروبات الغازية", name:"4U", price:1000},
+  {cat:"المشروبات الغازية", name:"سكنجبيل", price:1000},
+  {cat:"المشروبات الغازية", name:"كوب ثلج", price:250},
+
+  /* ===== العصائر الطبيعية ===== */
+  {cat:"العصائر الطبيعية", name:"موز", price:1000},
+  {cat:"العصائر الطبيعية", name:"برتقال", price:1000},
+  {cat:"العصائر الطبيعية", name:"بطيخ", price:1000},
+  {cat:"العصائر الطبيعية", name:"ليمون", price:2000},
+  {cat:"العصائر الطبيعية", name:"ليمون برتقال", price:2000},
+  {cat:"العصائر الطبيعية", name:"فراولة", price:1500},
+  {cat:"العصائر الطبيعية", name:"خوخ", price:1500},
+  {cat:"العصائر الطبيعية", name:"مشمش", price:1500},
+  {cat:"العصائر الطبيعية", name:"تين", price:2000},
+  {cat:"العصائر الطبيعية", name:"موز حليب", price:1500},
+  {cat:"العصائر الطبيعية", name:"موز حليب نوتيلا", price:2000},
+  {cat:"العصائر الطبيعية", name:"موز حليب بستاشيو", price:2500},
+  {cat:"العصائر الطبيعية", name:"موز حليب كندر", price:2500},
+  {cat:"العصائر الطبيعية", name:"موز حليب اوريо", price:2000},
+  {cat:"العصائر الطبيعية", name:"ليمون نعناع", price:2000},
+  {cat:"العصائر الطبيعية", name:"كوكتيل SKY", price:2000},
+  {cat:"العصائر الطبيعية", name:"كوكتيل VIP", price:5000, tag:"فخم"},
+  {cat:"العصائر الطبيعية", name:"كلاص مع شرائح ليمون", price:500},
+  {cat:"العصائر الطبيعية", name:"ركي", price:1500},
+
+  /* ===== المطعم ===== */
+  {cat:"المطعم", name:"صاج دجاج", price:2000},
+  {cat:"المطعم", name:"صاج كرسبي", price:3000},
+  {cat:"المطعم", name:"صاج بركر", price:2500},
+  {cat:"المطعم", name:"صاج ايطالي", price:4500},
+  {cat:"المطعم", name:"بركر لحم", price:2000},
+  {cat:"المطعم", name:"بركر دجاج", price:1500},
+  {cat:"المطعم", name:"ريزو", price:4500},
+  {cat:"المطعم", name:"لحم بعجين", price:2500},
+  {cat:"المطعم", name:"بيتزا", price:5500, tag:"الأكثر طلباً"},
+  {cat:"المطعم", name:"فنكر بالجبن", price:2000},
+  {cat:"المطعم", name:"وجبة صاج كرسبي", price:3500},
+  {cat:"المطعم", name:"فطيرة لحم", price:2500},
+  {cat:"المطعم", name:"فطيرة دجاج", price:2500},
+  {cat:"المطعم", name:"وجبة فاهيتا", price:5000},
+  {cat:"المطعم", name:"وجبة كرسبي 3 قطع", price:4000},
+  {cat:"المطعم", name:"وجبة كرسبي 5 قطع", price:5500},
+
+  /* ===== الموهيتو ===== */
+  {cat:"الموهيتو", name:"موهيتو توت", price:2000},
+  {cat:"الموهيتو", name:"موهيتو فراولة", price:2000},
+  {cat:"الموهيتو", name:"موهيتو رمان", price:2000},
+  {cat:"الموهيتو", name:"موهيتو كوراساو", price:2000},
+  {cat:"الموهيتو", name:"موهيتو بلو بيري", price:2000},
+  {cat:"الموهيتو", name:"موهيتو SKY", price:3000, tag:"تخصصنا"},
+  {cat:"الموهيتو", name:"موهيتو كرز", price:2000},
+  {cat:"الموهيتو", name:"موهيتو بلاك بيري", price:2000},
+  {cat:"الموهيتو", name:"موهيتو عنب اسود", price:2000},
+
+  /* ===== آيس كوفي ===== */
+  {cat:"آيس كوفي", name:"فانيلا ايس لاتيه", price:2500},
+  {cat:"آيس كوفي", name:"ايس وايت موكا", price:2500},
+  {cat:"آيس كوفي", name:"ايس موكا", price:2500},
+  {cat:"آيس كوفي", name:"ايس لاتيه", price:2500},
+  {cat:"آيس كوفي", name:"ايس سبانش لاتيه", price:2500},
+
+  /* ===== الأراكيل ===== */
+  {cat:"الأراكيل", name:"نعناع", price:2000},
+  {cat:"الأراكيل", name:"علج نعناع", price:2000},
+  {cat:"الأراكيل", name:"انكليزي", price:2000},
+  {cat:"الأراكيل", name:"تفاحتين", price:2000},
+  {cat:"الأراكيل", name:"ليمون نعناع", price:2000},
+  {cat:"الأراكيل", name:"عنب توت", price:2000},
+  {cat:"الأراكيل", name:"عنب نعناع", price:2000},
+  {cat:"الأراكيل", name:"سومر", price:2000},
+  {cat:"الأراكيل", name:"باونتي", price:3000},
+  {cat:"الأراكيل", name:"ايسكريم", price:2000},
+  {cat:"الأراكيل", name:"طه", price:5000, tag:"فخم"},
+  {cat:"الأراكيل", name:"SKY 1", price:2000},
+  {cat:"الأراكيل", name:"SKY 3", price:2000},
+  {cat:"الأراكيل", name:"حجر خاص", price:4000},
+
+  /* ===== الكريب ===== */
+  {cat:"الكريب", name:"كريب نوتيلا", price:3000},
+  {cat:"الكريب", name:"كريب لوتس", price:3000},
+  {cat:"الكريب", name:"كريب كندر", price:3000},
+  {cat:"الكريب", name:"كريب بستاشيو", price:3500},
+  {cat:"الكريب", name:"كريب فواكه", price:5000},
+  {cat:"الكريب", name:"كريب VIP", price:7500, tag:"فخم"},
+
+  /* ===== الوافل ===== */
+  {cat:"الوافل", name:"وافل نوتيلا", price:3000},
+  {cat:"الوافل", name:"وافل لوتس", price:3000},
+  {cat:"الوافل", name:"وافل كندر", price:3000},
+  {cat:"الوافل", name:"وافل بستاشيو", price:4000},
+  {cat:"الوافل", name:"وافل SKY", price:4500, tag:"تخصصنا"},
+
+  /* ===== ميلك شيك ===== */
+  {cat:"ميلك شيك", name:"ميلك شيك نوتيلا", price:3000},
+  {cat:"ميلك شيك", name:"ميلك شيك لوتس", price:3000},
+  {cat:"ميلك شيك", name:"ميلك شيك بستاشيو", price:3000},
+  {cat:"ميلك شيك", name:"ميلك شيك كندر", price:3000},
+  {cat:"ميلك شيك", name:"ميلك شيك كاراميل", price:3000},
+
+  /* ===== بان كيك ===== */
+  {cat:"بان كيك", name:"بان كيك نوتيلا", price:4000},
+  {cat:"بان كيك", name:"بان كيك لوتس", price:4000},
+  {cat:"بان كيك", name:"بان كيك بستاشيو", price:4000},
+  {cat:"بان كيك", name:"بان كيك كندر", price:4000},
+  {cat:"بان كيك", name:"بان كيك SKY", price:5000, tag:"تخصصنا"},
+
+  /* ===== فواكه ===== */
+  {cat:"فواكه", name:"قدح فواكه", price:2500},
+  {cat:"فواكه", name:"طبق فواكه كبير", price:5000},
+];
+
+const CATS = ["الكل", ...new Set(MENU.map(i => i.cat))];
+let activeCat = "الكل";
+
+function renderCats(){
+  document.getElementById("cats").innerHTML = CATS.map(c => `
+    <button class="cat-btn ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>
+  `).join("");
+}
+
+function setCat(c){
+  activeCat = c;
+  renderCats();
+  render();
+}
+
+function render(){
+  const q = (document.getElementById("search").value || "").trim().toLowerCase();
+  const menu = document.getElementById("menu");
+
+  const filtered = MENU.filter(i => {
+    const catOk = activeCat === "الكل" || i.cat === activeCat;
+    const qOk = !q || i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  if(!filtered.length){
+    menu.innerHTML = `<div class="empty"><b>☕</b>لا توجد نتائج مطابقة</div>`;
+    return;
+  }
+
+  // تجميع حسب القسم
+  const groups = {};
+  filtered.forEach(i => {
+    (groups[i.cat] ||= []).push(i);
+  });
+
+  menu.innerHTML = Object.entries(groups).map(([cat, items]) => `
+    <section class="section">
+      <div class="section-head">
+        <span class="bar"></span>
+        <h2>${cat}</h2>
+        <span class="count">${items.length} صنف</span>
+      </div>
+      <div class="grid">
+        ${items.map((i, idx) => `
+          <div class="item" style="animation-delay:${idx*0.035}s">
+            <div class="item-head">
+              <div class="item-name">${i.name}</div>
+              <div class="item-price">${i.price} <small>د.ع</small></div>
+            </div>
+            ${i.tag ? `<div class="item-tag">${i.tag}</div>` : ""}
+          </div>
+        `).join("")}
+      </div>
+    </section>
+  `).join("");
+}
+
+renderCats();
+render();
+</script>
+</body>
+</html>
